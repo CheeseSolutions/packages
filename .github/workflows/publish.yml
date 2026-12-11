@@ -99,10 +99,6 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     container: ${{ matrix.image }}
-    env:
-      # Packages whose current release cannot install on an image, until a fixed release is out. Remove the entry
-      # then. ubuntu:latest (26.04) has only libicu78: CheeseFM and CheeseCAD releases after 2026-12-11 accept it.
-      KNOWN_BROKEN: ${{ matrix.image == 'ubuntu:latest' && 'cheesefm cheesecad' || '' }}
     steps:
       - name: Install every app from the live site
         shell: bash
@@ -115,7 +111,6 @@ jobs:
             dnf -y -q install jq dnf5-plugins >/dev/null
           fi
           apps=$(curl -fsSL "$SITE/state.json" | jq -r '.apps | keys[] | ascii_downcase')
-          for skip in $KNOWN_BROKEN; do apps=$(printf '%s\n' $apps | grep -vx "$skip" || true); echo "::warning::$skip skipped on ${{ matrix.image }} (KNOWN_BROKEN)"; done
           if command -v apt-get >/dev/null; then
             install -d -m 0755 /etc/apt/keyrings
             curl -fsSL "$SITE/cheesesolutions.asc" | gpg --dearmor -o /etc/apt/keyrings/cheesesolutions.gpg
