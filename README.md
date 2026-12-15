@@ -27,3 +27,6 @@ sudo dnf install cheesegit
 `dotnet cheese packages build` rebuilds and signs the whole site, GitHub Pages serves it, and every app is then
 installed from it in Debian, Ubuntu and Fedora containers. Nothing is committed. Design: CheeseHub
 [ADR 0020](https://github.com/CheeseSolutions/CheeseHub/blob/main/docs/adr/0020-apt-dnf-repository.md).
+
+A publish run that fails is retried after 10 and 45 minutes. If it still fails, `publish-watch.yml` opens an issue here, and
+the next successful run closes it (CheeseHub ADR 0028).
