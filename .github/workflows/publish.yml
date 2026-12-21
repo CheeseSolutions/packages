@@ -32,7 +32,7 @@ env:
 
 jobs:
   check:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 10
     outputs:
       changed: ${{ steps.check.outputs.changed }}
@@ -50,7 +50,7 @@ jobs:
   build:
     needs: check
     if: needs.check.outputs.changed == 'true' || inputs.force
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7
@@ -82,7 +82,7 @@ jobs:
 
   deploy:
     needs: build
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 10
     permissions:
       pages: write
@@ -100,7 +100,7 @@ jobs:
       fail-fast: false
       matrix:
         image: ["debian:stable", "ubuntu:latest", "fedora:latest"]
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 20
     container: ${{ matrix.image }}
     steps:
